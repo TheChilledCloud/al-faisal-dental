@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <title>Al-Faisal | الفيصل</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2=".95" y1=".1" y2=".8">
+      <stop stop-color="#83d8ff"/><stop offset="1" stop-color="#137cca"/>
+    </linearGradient>
+    <linearGradient id="lemon" x1=".8" x2=".15" y1="0" y2="1">
+      <stop stop-color="#fff2a1"/><stop offset="1" stop-color="#ffda65"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".05" x2="1" y1=".7" y2=".4">
+      <stop stop-color="#99d97b"/><stop offset="1" stop-color="#d0ed94"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#lemon)" d="M8 62C-2 23 25 -4 57 7C88 18 105 13 119 6C110 21 91 33 60 35C39 37 26 43 23 60C21 67 22 75 24 83C17 79 11 72 8 62Z"/>
+  <path fill="url(#sky)" d="M30 74C23 47 50 44 69 43C109 40 122 22 129 8C154 17 161 44 147 74C136 95 138 141 117 141C103 141 107 110 110 92C115 65 108 57 83 63C66 67 47 85 30 74Z"/>
+  <path fill="url(#leaf)" d="M19 89C53 106 75 60 103 72C84 78 73 97 64 122C56 146 41 150 33 131C27 118 26 103 19 89Z"/>
+</svg>
