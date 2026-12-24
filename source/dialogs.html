@@ -1,0 +1,27 @@
+  <dialog id="nav" aria-labelledby="nav-title">
+    <div class="bar"><h2 id="nav-title"><span data-en="Menu">القائمة</span></h2><button class="round" data-close aria-label="إغلاق" data-en-aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <nav>
+      {{nav}}
+      <button data-list><span data-en="Inquiry list">قائمة الاستفسار</span></button>
+    </nav>
+  </dialog>
+  <dialog id="basket" aria-labelledby="list-title">
+    <div class="bar"><h2 id="list-title"><span data-en="Inquiry list">قائمة الاستفسار</span></h2><button class="round" data-close aria-label="إغلاق" data-en-aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div id="lines"></div>
+    <div id="export">
+      <label  for="notes"><span data-en="Notes">ملاحظات</span></label>
+      <textarea id="notes" rows="3" maxlength="1200" dir="auto" placeholder="المقاس، اللون، الطراز…" data-en-placeholder="Size, shade, model…"></textarea>
+      <p class="note"><span data-en="Save a copy to share. Your list has not been sent.">احفظ نسخة لمشاركتها. لم تُرسل القائمة بعد.</span></p>
+      <div class="actions">
+        <button class="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg> <span data-en="Copy">نسخ</span></button>
+        <button class="button outline" id="download"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> <span data-en="Save">تنزيل</span></button>
+        <button class="button outline" id="print"><svg class="ico" aria-hidden="true"><use href="#i-print"></use></svg> <span data-en="Print">طباعة</span></button>
+      </div>
+      <textarea hidden id="manual" readonly rows="6" aria-label="انسخ يدويًا" data-en-aria-label="Copy manually"></textarea>
+      <p role="status" id="feedback"></p>
+    </div>
+    <a class="button outline" data-browse href="catalog.html"><span data-en="Browse catalog">تصفّح المنتجات</span></a>
+  </dialog>
+  <div id="printout"></div>
+</body>
+</html>

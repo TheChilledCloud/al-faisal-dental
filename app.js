@@ -2,7 +2,61 @@
 
 const $ = selector => document.querySelector(selector);
 const icon = name => '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
-const pair = ([en, ar]) => '<span>' + en + '</span><span lang="ar" dir="rtl">' + ar + '</span>';
+const root = document.documentElement;
+const languageKey = 'al-faisal:lang';
+const localeRenderers = [];
+const text = values => values[root.lang === 'ar' ? 1 : 0];
+const number = n => n.toLocaleString(root.lang === 'ar' ? 'ar-EG' : 'en');
+const translations = [];
+// Arabic is the static fallback. Update text nodes and attributes in place so
+// switching never rebuilds a form, loses the selection or changes typed text.
+for (const attribute of ['textContent','aria-label','title','placeholder','content']) {
+  const prop = attribute === 'textContent';
+  const english = prop ? 'data-en' : 'data-en-' + attribute;
+  for (const element of document.querySelectorAll('[' + english + ']')) {
+    const values=[element.getAttribute(english), prop ? element.textContent : element.getAttribute(attribute)];
+    translations.push(() => {
+      if (prop) element.textContent = text(values);
+      else element.setAttribute(attribute, text(values));
+    });
+  }
+}
+function setLanguage(lang, remember = true) {
+  const english = lang === 'en';
+  root.lang = english ? 'en' : 'ar';
+  root.dir = english ? 'ltr' : 'rtl';
+  if (remember) {
+    try { localStorage.setItem(languageKey,root.lang); } catch {}
+  }
+  for(const translate of translations) translate();
+  for(const render of localeRenderers) render();
+  for(const el of document.querySelectorAll('.warning,#feedback,#question-status')) el.textContent = '';
+  $('#manual').hidden=true;
+  root.classList.remove('translating');
+}
+$('#language').addEventListener('click', () => {
+  const headerBottom=$('#header').getBoundingClientRect().bottom;
+  const anchor = window.scrollY > 24 ? document.elementFromPoint(innerWidth/2,headerBottom+55)?.closest('section, article, .item, .supply, details, footer') : null;
+  const y = anchor?.getBoundingClientRect().top;
+  setLanguage(text(['ar','en']));
+  if (anchor) window.scrollBy({top: anchor.getBoundingClientRect().top-y,behavior:'instant'});
+  const url = new URL(location.href);
+  if(url.searchParams.has('lang') && location.protocol!=='file:') {
+    url.searchParams.set('lang',root.lang);
+    history.replaceState(null,'',url);
+  }
+});
+// When storage is unavailable, keep the current language in internal links.
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if (!link || link.getAttribute('href').startsWith('#')) return;
+  let stored;
+  try { stored=localStorage.getItem(languageKey); } catch {}
+  if (stored === root.lang || (!stored && root.lang==='ar')) return;
+  const url=new URL(link.href);
+  url.searchParams.set('lang',root.lang);
+  link.href=url.href;
+},true);
 const shot = ({category, photo, sheet}) => `<span aria-hidden="true" class="shot" style="background-image:url(images/${sheet || category}.webp);background-position:${photo % 2 * 100}% ${Math.floor(photo / 2) * 100}%"></span>`;
 const byId = Object.fromEntries(products.map(p => [p.id, p]));
 const key = 'al-faisal:inquiry:v1';
@@ -10,14 +64,13 @@ const list = new Map();
 const query = $('#query');
 const notes = $('#notes');
 let filter = 'all';
-
-
 syncList();
 
 function updateCount() {
   const count = [...list.values()].reduce((total, item) => total + item.count, 0);
-  $('#amount').textContent = count;
-  $('#open-list').setAttribute('aria-label', 'Inquiry list / قائمة الاستفسار (' + count + ')');
+  $('#amount').textContent = number(count);
+  $('#amount').hidden = count === 0;
+  $('#open-list').setAttribute('aria-label', text(['Inquiry list','قائمة الاستفسار'])+' (' + number(count) + ')');
 }
 
 function persist() {
@@ -27,7 +80,7 @@ function persist() {
   try {
     localStorage.setItem(key, JSON.stringify({lines:[...list.values()], notes:notes.value}));
   } catch {
-    $('#feedback').textContent = 'Save before closing this page. / احفظ نسخة قبل إغلاق الصفحة.';
+    $('#feedback').textContent = text(['Save before closing this page.','احفظ نسخة قبل إغلاق الصفحة.']);
   }
 }
 updateCount();
@@ -40,7 +93,10 @@ if (query) {
   const items = [...document.querySelectorAll('.item[data-id]')];
   if (Object.hasOwn(categories,params.get('group'))) filter = params.get('group');
   query.value = params.get('q') || '';
-  $('#filters').innerHTML = Object.entries(categories).map(([k,v])=>'<button class="duo" data-filter="'+k+'">'+pair(v)+'</button>').join('');
+  localeRenderers.push(()=>{
+    $('#filters').innerHTML = Object.entries(categories).map(([k,v])=>'<button data-filter="'+k+'">'+text(v)+'</button>').join('');
+    renderCatalog(false);
+  });
   function renderCatalog(updateUrl=true) {
     const words = clean(query.value.trim()).split(/\s+/);
     let count=0;
@@ -53,7 +109,7 @@ if (query) {
     $('#no-results').hidden=!!count;
     $('.search label').hidden=!!query.value;
     $('#reset-query').hidden=!query.value;
-    $('#result-status').innerHTML=pair([count+' of '+products.length+' products','النتائج '+count.toLocaleString('ar-EG')+' من '+products.length.toLocaleString('ar-EG')]);
+    $('#result-status').innerHTML=text([count+' of '+products.length+' products','النتائج '+count.toLocaleString('ar-EG')+' من '+products.length.toLocaleString('ar-EG')]);
     if (updateUrl && location.protocol!=='file:') {
       const next = new URL(location.href);
       next.hash='';
@@ -73,7 +129,6 @@ if (query) {
   query.oninput=()=>renderCatalog();
   $('#reset-query').onclick=()=>{query.value=''; renderCatalog(); query.focus();};
   $('#clear').onclick=()=>{filter='all'; $('#reset-query').click();};
-  renderCatalog(false);
 }
 
 function openPanel(panel) {
@@ -97,9 +152,9 @@ document.querySelectorAll('dialog').forEach(d => {
 
 function stepper(n) {
   return `<div class="stepper">
-    <button type="button" data-step="-1" aria-label="Decrease / إنقاص" ${n === 1 ? 'disabled' : ''}>${icon('sub')}</button>
-    <input type="number" min="1" max="999" step="1" inputmode="numeric" value="${n}" aria-label="Quantity / الكمية" required>
-    <button type="button" data-step="1" aria-label="Increase / زيادة" ${n === 999 ? 'disabled' : ''}>${icon('add')}</button>
+    <button type="button" data-step="-1" aria-label="${text(['Decrease','إنقاص'])}" ${n === 1 ? 'disabled' : ''}>${icon('sub')}</button>
+    <input type="number" min="1" max="999" step="1" inputmode="numeric" value="${n}" aria-label="${text(['Quantity','الكمية'])}" required>
+    <button type="button" data-step="1" aria-label="${text(['Increase','زيادة'])}" ${n === 999 ? 'disabled' : ''}>${icon('add')}</button>
   </div>`;
 }
 function adjust(input, delta) {
@@ -124,7 +179,7 @@ document.addEventListener('change', e => {
 function addItems(lines,form) {
   const warning=form.querySelector('.warning');
   if(!lines.length){
-    warning.innerHTML=pair(['Select at least one product.','اختر منتجًا واحدًا على الأقل.']);
+    warning.innerHTML=text(['Select at least one product.','اختر منتجًا واحدًا على الأقل.']);
     return;
   }
   const pending=new Map(list);
@@ -132,7 +187,7 @@ function addItems(lines,form) {
     const row=id+'-'+variant;
     const total=(pending.get(row)?.count||0)+count;
     if(!Number.isInteger(total)||total<1||total>999) {
-      warning.innerHTML=pair(['Choose 1–999 per option, including items already on your list.','اختر كمية بين ١ و٩٩٩ لكل خيار، شاملة ما أضفته سابقًا.']);
+      warning.innerHTML=text(['Choose 1–999 per option, including items already on your list.','اختر كمية بين ١ و٩٩٩ لكل خيار، شاملة ما أضفته سابقًا.']);
       return;
     }
     pending.set(row,{id,count:total,variant});
@@ -149,21 +204,21 @@ if(productForm){
     addItems([{id:productForm.dataset.product,count:+productForm.querySelector('input[type=number]').value,variant:+productForm.elements.variant.value}],productForm);
   };
   $('#add-question').onclick=()=>{
-    const text=[...document.querySelectorAll('.lead span')].map((s,i)=>byId[productForm.dataset.product].name[i]+' — '+s.textContent).join('\n');
-    const next=[notes.value,text].filter(Boolean).join('\n');
-    if(notes.value.includes(text)) $('#question-status').textContent='Already in notes / السؤال موجود في الملاحظات';
-    else if(next.length>notes.maxLength) $('#question-status').textContent='Shorten your notes first. / اختصر الملاحظات أولًا.';
+    const question=text(byId[productForm.dataset.product].name)+' — '+$('.lead').textContent.trim();
+    const next=[notes.value,question].filter(Boolean).join('\n');
+    if(notes.value.includes(question)) $('#question-status').textContent=text(['Already in notes','السؤال موجود في الملاحظات']);
+    else if(next.length>notes.maxLength) $('#question-status').textContent=text(['Shorten your notes first.','اختصر الملاحظات أولًا.']);
     else {
       notes.value=next;
       persist();
-      $('#question-status').textContent='Added to inquiry notes / أُضيف السؤال إلى الملاحظات';
+      $('#question-status').textContent=text(['Added to inquiry notes','أُضيف السؤال إلى الملاحظات']);
     }
   };
 }
 for(const form of document.querySelectorAll('.kit')){
   for(const checkbox of form.querySelectorAll('input[type=checkbox]')) {
     const toggle=()=>{
-      for(const field of checkbox.parentElement.querySelectorAll('select,input[type=number]'))field.disabled=!checkbox.checked;
+      for(const field of checkbox.closest('.supply').querySelectorAll('select,input[type=number]'))field.disabled=!checkbox.checked;
     };
     checkbox.onchange=toggle;
     toggle();
@@ -181,17 +236,17 @@ if($('#result')){
   const fields=[...document.querySelectorAll('.calculator input')];
   const calculate=()=>{
     if(!fields.every(x=>x.validity.valid)){
-      $('#result').innerHTML=pair(['Enter whole numbers. Pack size must be at least one.','أدخل أعدادًا صحيحة. يجب أن تحتوي العبوة على قطعة واحدة على الأقل.']);
+      $('#result').innerHTML=text(['Enter whole numbers. Pack size must be at least one.','أدخل أعدادًا صحيحة. يجب أن تحتوي العبوة على قطعة واحدة على الأقل.']);
       return;
     }
     const [target,have,size]=fields.map(x=>+x.value);
     const packs=Math.max(0,Math.ceil((target-have)/size));
     const total=packs*size+have;
-    $('#result').innerHTML=pair(['Packs to add: '+packs+'<br>Final stock: '+total,'العبوات المطلوبة: '+packs.toLocaleString('ar-EG')+'<br>المجموع بعد الإضافة: '+total.toLocaleString('ar-EG')]);
+    $('#result').innerHTML=text(['Packs to add: '+packs+'<br>Final stock: '+total,'العبوات المطلوبة: '+packs.toLocaleString('ar-EG')+'<br>المجموع بعد الإضافة: '+total.toLocaleString('ar-EG')]);
   };
   $('.calculator').oninput=calculate;
   $('#reset-calc').onclick=()=>{ for(const x of fields)x.value=x.defaultValue; calculate(); };
-  calculate();
+  localeRenderers.push(calculate);
 }
 
 function drawList() {
@@ -199,16 +254,16 @@ function drawList() {
   $('#manual').hidden = true;
   $('#feedback').textContent = '';
   $('#lines').innerHTML = !list.size
-    ? `<div class="blank">${icon('list')}<p class="pair">${pair(['Your list is empty. Choose a product to get started.', 'قائمتك فارغة. اختر منتجًا لإضافته إليها.'])}</p></div>`
+    ? `<div class="blank">${icon('list')}<p >${text(['Your list is empty. Choose a product to get started.', 'قائمتك فارغة. اختر منتجًا لإضافته إليها.'])}</p></div>`
     : [...list].map(([row, {id, variant, count}]) => {
       const p = byId[id];
       return `<div class="line" data-row="${row}">
         ${shot(p)}
         <div>
-          <h3><a class="pair" href="product-${id}.html">${pair(p.name)}</a></h3>
-          <p class="pair unit">${pair(p.unit.map((u,i) => u + ' · ' + p.variants[variant][i]))}</p>
+          <h3><a  href="product-${id}.html">${text(p.name)}</a></h3>
+          <p class="unit">${text(p.unit.map((u,i) => u + ' · ' + p.variants[variant][i]))}</p>
           <div class="edit">${stepper(count)}
-            <button type="button" class="remove duo">${pair(['Remove', 'حذف'])}</button>
+            <button type="button" class="remove">${text(['Remove', 'حذف'])}</button>
           </div>
         </div>
       </div>`;
@@ -230,27 +285,27 @@ $('#lines').onclick = e => {
 notes.addEventListener('input', persist);
 
 function inquiryText() {
-  const lines = ['Al-Faisal Dental Supplies  |  الفيصل لتجهيزات طب الأسنان',
-    'Homs, Syria  |  حمص، سوريا', '', 'Price and availability inquiry  |  استفسار عن الأسعار والتوافر', ''];
+  const lines = [text(['Al-Faisal Dental Supplies','الفيصل لتجهيزات طب الأسنان']),
+    text(['Homs, Syria','حمص، سوريا']), '', text(['Price and availability inquiry','استفسار عن الأسعار والتوافر']), ''];
   for (const {id, variant, count} of list.values()) {
     const p = byId[id];
-    lines.push(count + ' × ' + p.name[0] + ' — ' + p.variants[variant][0] + ' (' + p.unit[0] + ')',
-      '‏' + p.name[1] + ' — ' + p.variants[variant][1] + ' (' + p.unit[1] + ') × ' + count.toLocaleString('ar-EG'), '');
+    const label = text(p.name) + ' — ' + text(p.variants[variant]) + ' (' + text(p.unit) + ')';
+    lines.push(text([number(count) + ' × ' + label, '‏' + label + ' × ' + number(count)]), '');
   }
-  if (notes.value.trim()) lines.push('Notes  |  ملاحظات', notes.value.trim());
+  if (notes.value.trim()) lines.push(text(['Notes','الملاحظات']), notes.value.trim());
   return lines.join('\n');
 }
 $('#copy').onclick = async () => {
-  const text = inquiryText();
+  const summary = inquiryText();
   try {
-    await navigator.clipboard.writeText(text);
-    $('#feedback').textContent = 'Copied / تم النسخ';
+    await navigator.clipboard.writeText(summary);
+    $('#feedback').textContent = text(['Copied','تم النسخ']);
   } catch {
     const manual = $('#manual');
-    manual.value = text;
+    manual.value = summary;
     manual.hidden = false;
     manual.select();
-    $('#feedback').textContent = 'Copy the selected text / انسخ النص المحدّد';
+    $('#feedback').textContent = text(['Copy the selected text','انسخ النص المحدّد']);
   }
 };
 $('#download').onclick = () => {
@@ -281,7 +336,16 @@ function syncList() {
   updateCount();
   if($('#basket').open) drawList();
 }
-window.addEventListener('pageshow',e=>{ if(e.persisted) syncList(); });
-window.addEventListener('storage',e=>{ if(e.key===key) syncList(); });
+localeRenderers.push(updateCount,()=>{ if ($('#basket').open) drawList(); });
+setLanguage(root.lang);
+window.addEventListener('pageshow',e=>{
+  if(!e.persisted) return;
+  syncList();
+  try {
+    const lang=localStorage.getItem(languageKey);
+    if(lang && lang!==root.lang) setLanguage(lang,false);
+  } catch {}
+});
+window.addEventListener('storage',e=>{ if(e.key===key) syncList(); if(e.key===languageKey && e.newValue) setLanguage(e.newValue,false); });
 const header = $('#header');
 addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 24), {passive:true});

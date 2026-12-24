@@ -1,16 +1,32 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Al-Faisal Dental Supplies | الفيصل لتجهيزات طب الأسنان</title>
-  <meta name="description" content="Explore instruments, equipment and lab supplies from Al-Faisal in Homs, Syria. تصفّح أدوات وأجهزة ومواد المخبر لدى الفيصل لتجهيزات طب الأسنان في حمص، سوريا.">
+  <title data-en="Al-Faisal Dental Supplies">الفيصل لتجهيزات طب الأسنان</title>
+  <meta name="description" content="تصفّح أدوات وأجهزة ومواد المخبر لدى الفيصل لتجهيزات طب الأسنان في حمص، سوريا." data-en-content="Explore instruments, equipment and lab supplies from Al-Faisal in Homs, Syria.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="products.js?v=2"></script>
-  <link rel="stylesheet" href="pages.css?v=2">
-  <script defer src="app.js?v=2"></script>
+  <script>
+    // Select the reading direction before layout, including on bookmarked pages.
+    (() => {
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('lang');
+      let lang = 'ar';
+      try { lang = localStorage.getItem('al-faisal:lang') || lang; } catch {}
+      if (requested === 'ar' || requested === 'en') lang = requested;
+      if (lang === 'en') {
+        root.lang = 'en';
+        root.dir = 'ltr';
+        root.classList.add('translating');
+        addEventListener('DOMContentLoaded', () => root.classList.remove('translating'));
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="pages.css?v=3">
+  <script defer src="products.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
@@ -25,171 +41,183 @@
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 17H2V9h20v8h-4M6 14h12v8H6zM17 11.5h1"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.8 5-5.8 14 0 19 5.8-5 5.8-14 0-19Z"/></symbol>
   </svg>
-  <a class="skip" href="#main">Skip to content / <span lang="ar" dir="rtl">انتقل إلى المحتوى</span></a>
+  <a class="skip" href="#main" data-en="Skip to content">انتقل إلى المحتوى</a>
   <header id="header">
-    <div class="mast">
-      <button class="menu" id="open-menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg><span class="ml"><span>Menu</span><span lang="ar" dir="rtl">القائمة</span></span></button>
+    <div class="mast wrap">
       <a href="index.html" class="brand">
-        <img src="images/logo.svg" width="828" height="148" alt="Al-Faisal Dental Supplies | الفيصل لتجهيزات طب الأسنان">
-        <span class="owner"><span>Dr. Mokhles Al-Faisal</span><span lang="ar" dir="rtl">الدكتور مخلص الفيصل</span></span>
+        <img src="images/mark.svg" width="160" height="148" alt="">
+        <span class="signature">
+          <img class="name-ar" src="images/name-ar.svg" width="307" height="118" alt="الفيصل لتجهيزات طب الأسنان">
+          <img class="name-en" src="images/name-en.svg" width="308" height="110" alt="Al-Faisal Dental Supplies">
+          <span class="owner" data-en="Dr. Mokhles Al-Faisal">الدكتور مخلص الفيصل</span>
+        </span>
       </a>
+      <div class="rail" role="navigation" aria-label="أقسام الموقع" data-en-aria-label="Sections"><a href="catalog.html"><span data-en="Catalog">المنتجات</span></a><a href="clinic-lists.html"><span data-en="Clinic lists">قوائم العيادة</span></a><a href="guides.html"><span data-en="Guides">أدلّة الشراء</span></a><a href="about.html"><span data-en="About us">عن الفيصل</span></a><a href="faq.html"><span data-en="FAQ">أسئلة شائعة</span></a></div>
       <div class="tools">
-        <a id="open-search" href="catalog.html#query" class="round" aria-label="Search / بحث" title="Search / بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></a>
-        <button id="open-list" aria-haspopup="dialog" class="round" aria-label="Inquiry list / قائمة الاستفسار" title="Inquiry list / قائمة الاستفسار"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg><span id="amount">0</span></button>
+        <button id="language" type="button" aria-label="التبديل إلى الإنجليزية" data-en-aria-label="Switch to Arabic">
+          <svg class="ico" aria-hidden="true"><use href="#i-world"></use></svg>
+          <span lang="en" dir="ltr">English</span><span lang="ar" dir="rtl">العربية</span>
+        </button>
+        <a id="open-search" href="catalog.html#query" class="round" aria-label="بحث" data-en-aria-label="Search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+        </a>
+        <button id="open-list" aria-haspopup="dialog" class="round" aria-label="قائمة الاستفسار">
+          <svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg><span id="amount">٠</span>
+        </button>
+        <button id="open-menu" class="round" aria-haspopup="dialog" aria-label="القائمة" data-en-aria-label="Menu">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
       </div>
     </div>
   </header>
-  <div class="rail" role="navigation" aria-label="Sections / أقسام الموقع"><a href="catalog.html"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a><a href="clinic-lists.html"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a><a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a><a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a><a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a></div>
   <main id="main">
-<section class="hero" aria-label="Al-Faisal Dental Supplies | الفيصل لتجهيزات طب الأسنان">
-      <picture aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="images/citrus-mobile.webp">
-        <img src="images/citrus.webp" fetchpriority="high" alt="">
-      </picture>
-      <div class="hero-text">
-        <div class="location"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg> Homs, Syria</div>
-        <div class="location" lang="ar" dir="rtl"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg> حمص، سوريا</div>
-        <h1><span>Dental<br>supplies</span><span lang="ar" dir="rtl">تجهيزات<br>طب الأسنان</span></h1>
-        <a class="button" href="catalog.html">Browse catalog <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-        <a class="button" href="catalog.html" lang="ar" dir="rtl">تصفّح المنتجات <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      </div>
-    </section><section class="wrap area"><h2 class="heading"><span>Featured products</span><span lang="ar" dir="rtl">منتجات مختارة</span></h2><p class="pair intro"><span>Illustrative products. Confirm specifications and availability before ordering.</span><span lang="ar" dir="rtl">المنتجات المعروضة نماذج توضيحية. تأكّد من المواصفات والتوافر قبل الطلب.</span></p><div class="shelf"><a class="item" href="product-mirror.html" data-id="mirror">
+<section class="hero">
+  <picture aria-hidden="true">
+    <source media="(max-width: 459px), (max-width: 700px) and (min-height: 501px), (max-width: 700px) and (orientation: portrait)" srcset="images/citrus-mobile.webp">
+    <img src="images/citrus.webp" fetchpriority="high" alt="">
+  </picture>
+  <div class="wrap hero-text">
+    <div class="location">
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+      <span data-en="Homs, Syria">حمص، سوريا</span>
+    </div>
+    <h1><span data-en="Dental">تجهيزات</span> <span data-en="supplies">طب الأسنان</span></h1>
+    <a class="button" href="catalog.html">
+      <span data-en="Browse catalog">تصفّح المنتجات</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </a>
+  </div>
+</section><section class="wrap area"><h2 class="heading"><span data-en="Featured products">منتجات مختارة</span></h2><p class="intro"><span data-en="Illustrative products. Confirm specifications and availability before ordering.">المنتجات المعروضة نماذج توضيحية. تأكّد من المواصفات والتوافر قبل الطلب.</span></p><div class="shelf"><a class="item" href="product-mirror.html" data-id="mirror">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Dental mirror</span><span lang="ar" dir="rtl">مرآة فحص</span></span>
-    <span class="pair unit"><span>1 mirror</span><span lang="ar" dir="rtl">مرآة واحدة</span></span>
+    <span class="item-name"><span data-en="Dental mirror">مرآة فحص</span></span>
+    <span class="unit"><span data-en="1 mirror">مرآة واحدة</span></span>
   </a>
 <a class="item" href="product-camera.html" data-id="camera">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Oral camera</span><span lang="ar" dir="rtl">كاميرا فموية</span></span>
-    <span class="pair unit"><span>1 camera</span><span lang="ar" dir="rtl">كاميرا واحدة</span></span>
+    <span class="item-name"><span data-en="Oral camera">كاميرا فموية</span></span>
+    <span class="unit"><span data-en="1 camera">كاميرا واحدة</span></span>
   </a>
 <a class="item" href="product-gloves.html" data-id="gloves">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Nitrile gloves</span><span lang="ar" dir="rtl">قفازات نتريل</span></span>
-    <span class="pair unit"><span>100 gloves</span><span lang="ar" dir="rtl">١٠٠ قفاز</span></span>
+    <span class="item-name"><span data-en="Nitrile gloves">قفازات نتريل</span></span>
+    <span class="unit"><span data-en="100 gloves">١٠٠ قفاز</span></span>
   </a>
 <a class="item" href="product-resin.html" data-id="resin">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Composite resin</span><span lang="ar" dir="rtl">حشوة كومبوزيت</span></span>
-    <span class="pair unit"><span>4 g syringe</span><span lang="ar" dir="rtl">محقنة ٤ غ</span></span>
+    <span class="item-name"><span data-en="Composite resin">حشوة كومبوزيت</span></span>
+    <span class="unit"><span data-en="4 g syringe">محقنة ٤ غ</span></span>
   </a>
 <a class="item" href="product-bowl.html" data-id="bowl">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Mixing bowl</span><span lang="ar" dir="rtl">وعاء خلط</span></span>
-    <span class="pair unit"><span>1 bowl</span><span lang="ar" dir="rtl">وعاء واحد</span></span>
+    <span class="item-name"><span data-en="Mixing bowl">وعاء خلط</span></span>
+    <span class="unit"><span data-en="1 bowl">وعاء واحد</span></span>
   </a>
 <a class="item" href="product-turbine.html" data-id="turbine">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/equipment.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Air turbine</span><span lang="ar" dir="rtl">قبضة توربين</span></span>
-    <span class="pair unit"><span>1 handpiece</span><span lang="ar" dir="rtl">قبضة واحدة</span></span>
+    <span class="item-name"><span data-en="Air turbine">قبضة توربين</span></span>
+    <span class="unit"><span data-en="1 handpiece">قبضة واحدة</span></span>
   </a>
 <a class="item" href="product-brushes.html" data-id="brushes">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Microbrushes</span><span lang="ar" dir="rtl">فُرَش دقيقة</span></span>
-    <span class="pair unit"><span>100 brushes</span><span lang="ar" dir="rtl">١٠٠ فرشاة</span></span>
+    <span class="item-name"><span data-en="Microbrushes">فُرَش دقيقة</span></span>
+    <span class="unit"><span data-en="100 brushes">١٠٠ فرشاة</span></span>
   </a>
 <a class="item" href="product-bibs.html" data-id="bibs">
     <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
-    <span class="pair item-name"><span>Patient bibs</span><span lang="ar" dir="rtl">مراييل للمرضى</span></span>
-    <span class="pair unit"><span>125 bibs</span><span lang="ar" dir="rtl">١٢٥ مريلة</span></span>
-  </a></div><a class="button outline cta" href="catalog.html"><span>All products</span><span lang="ar" dir="rtl">كل المنتجات</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section class="wrap area"><h2 class="heading"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></h2><p class="pair intro"><span>Start with a suggested list, then choose the items and quantities you need.</span><span lang="ar" dir="rtl">ابدأ بقائمة مقترحة وعدّل الأصناف والكميات لتناسب احتياجاتك.</span></p><div class="kit-links"><a href="clinic-lists.html#exam">
+    <span class="item-name"><span data-en="Patient bibs">مراييل للمرضى</span></span>
+    <span class="unit"><span data-en="125 bibs">١٢٥ مريلة</span></span>
+  </a></div><a class="button outline cta" href="catalog.html"><span data-en="All products">كل المنتجات</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section class="wrap area"><h2 class="heading"><span data-en="Clinic lists">قوائم العيادة</span></h2><p class="intro"><span data-en="Start with a suggested list, then choose the items and quantities you need.">ابدأ بقائمة مقترحة وعدّل الأصناف والكميات لتناسب احتياجاتك.</span></p><div class="kit-links"><a href="clinic-lists.html#exam">
     <div class="samples"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:100% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 100%"></span></div>
-    <h3 class="pair"><span>Exam instruments</span><span lang="ar" dir="rtl">أدوات الفحص</span></h3>
-    <p class="pair excerpt"><span>Count the instruments already in each set, then select only the pieces you want to replace.</span><span lang="ar" dir="rtl">راجع عدد الأدوات في كل مجموعة فحص، ثم حدّد القطع التي تريد استبدالها فقط.</span></p></a><a href="clinic-lists.html#daily">
+    <h3 ><span data-en="Exam instruments">أدوات الفحص</span></h3>
+    <p class="excerpt"><span data-en="Count the instruments already in each set, then select only the pieces you want to replace.">راجع عدد الأدوات في كل مجموعة فحص، ثم حدّد القطع التي تريد استبدالها فقط.</span></p></a><a href="clinic-lists.html#daily">
     <div class="samples"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:100% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 100%"></span></div>
-    <h3 class="pair"><span>Everyday supplies</span><span lang="ar" dir="rtl">احتياجات يومية</span></h3>
-    <p class="pair excerpt"><span>Choose box sizes and colours for the next restock. Add a second glove size from its product page.</span><span lang="ar" dir="rtl">اختر المقاسات والألوان للدفعة المقبلة. يمكنك إضافة مقاس آخر للقفازات من صفحة المنتج.</span></p></a><a href="clinic-lists.html#restorative">
+    <h3 ><span data-en="Everyday supplies">احتياجات يومية</span></h3>
+    <p class="excerpt"><span data-en="Choose box sizes and colours for the next restock. Add a second glove size from its product page.">اختر المقاسات والألوان للدفعة المقبلة. يمكنك إضافة مقاس آخر للقفازات من صفحة المنتج.</span></p></a><a href="clinic-lists.html#restorative">
     <div class="samples"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:0% 100%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 100%"></span></div>
-    <h3 class="pair"><span>Restorative supplies</span><span lang="ar" dir="rtl">مواد الترميم</span></h3>
-    <p class="pair excerpt"><span>Start with a shade and applicator size. Leave out any tools your clinic already has.</span><span lang="ar" dir="rtl">ابدأ بدرجة اللون ومقاس فرشاة التطبيق. ألغِ اختيار الأدوات المتوفّرة لديك في العيادة.</span></p></a><a href="clinic-lists.html#bench">
+    <h3 ><span data-en="Restorative supplies">مواد الترميم</span></h3>
+    <p class="excerpt"><span data-en="Start with a shade and applicator size. Leave out any tools your clinic already has.">ابدأ بدرجة اللون ومقاس فرشاة التطبيق. ألغِ اختيار الأدوات المتوفّرة لديك في العيادة.</span></p></a><a href="clinic-lists.html#bench">
     <div class="samples"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:0% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:100% 0%"></span><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:100% 0%"></span></div>
-    <h3 class="pair"><span>Lab bench</span><span lang="ar" dir="rtl">طاولة المخبر</span></h3>
-    <p class="pair excerpt"><span>Choose capacities, grades and model sizes for your bench. Use the inquiry notes for precise measurements.</span><span lang="ar" dir="rtl">اختر السعة ودرجة القساوة ومقاس المثال بحسب احتياجات المخبر. أضف القياسات الدقيقة في ملاحظات القائمة.</span></p></a></div></section><section class="wrap area"><h2 class="heading"><span>Buying guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></h2><div class="stories"><a href="restocking.html" class="story">
+    <h3 ><span data-en="Lab bench">طاولة المخبر</span></h3>
+    <p class="excerpt"><span data-en="Choose capacities, grades and model sizes for your bench. Use the inquiry notes for precise measurements.">اختر السعة ودرجة القساوة ومقاس المثال بحسب احتياجات المخبر. أضف القياسات الدقيقة في ملاحظات القائمة.</span></p></a></div></section><section class="wrap area"><h2 class="heading"><span data-en="Buying guides">أدلّة الشراء</span></h2><div class="stories"><a href="restocking.html" class="story">
     <span class="cover art-0" aria-hidden="true"></span>
-    <div><h2 class="pair"><span>How many packs?</span><span lang="ar" dir="rtl">كم عبوة تحتاج؟</span></h2></div>
+    <div><h2 ><span data-en="How many packs?">كم عبوة تحتاج؟</span></h2></div>
   </a><a href="equipment-guide.html" class="story">
     <span class="cover art-1" aria-hidden="true"></span>
-    <div><h2 class="pair"><span>Replacing equipment</span><span lang="ar" dir="rtl">استبدال الأجهزة</span></h2></div>
+    <div><h2 ><span data-en="Replacing equipment">استبدال الأجهزة</span></h2></div>
   </a><a href="shade-orders.html" class="story">
     <span class="cover art-2" aria-hidden="true"></span>
-    <div><h2 class="pair"><span>Ordering by shade</span><span lang="ar" dir="rtl">طلب درجات اللون</span></h2></div>
+    <div><h2 ><span data-en="Ordering by shade">طلب درجات اللون</span></h2></div>
   </a><a href="lab-guide.html" class="story">
     <span class="cover art-3" aria-hidden="true"></span>
-    <div><h2 class="pair"><span>Lab supply lists</span><span lang="ar" dir="rtl">طلبات المخبر</span></h2></div>
-  </a></div><a class="button outline cta" href="guides.html"><span>Explore guides</span><span lang="ar" dir="rtl">تصفّح الأدلّة</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section class="wrap area" id="about">
-      <h2 class="heading"><span>About Al-Faisal</span><span lang="ar" dir="rtl">عن الفيصل</span></h2>
-      <div class="profile">
-        <div>
-          <h3>Al-Faisal Dental Supplies</h3>
-          <p>Dr. Mokhles Al-Faisal</p>
-          <p>Based in Homs, Syria, we supply dental practices with instruments, equipment and everyday materials. Explore the catalog and build a list for your clinic, from a single mirror to a full set of impression trays.</p>
-        </div>
-        <img src="images/mark.svg" width="160" height="148" alt="">
-        <div lang="ar" dir="rtl">
-          <h3>الفيصل لتجهيزات طب الأسنان</h3>
-          <p>الدكتور مخلص الفيصل</p>
-          <p>في حمص، سوريا، نوفّر لعيادات الأسنان ما تحتاجه من أدوات وأجهزة ومواد للاستخدام اليومي. تصفّح الدليل وأعدّ قائمة باحتياجات عيادتك، من مرآة الفحص إلى مجموعة كاملة من طوابع الأسنان.</p>
-        </div>
-      </div>
-    <a class="button outline cta" href="about.html"><span>More about us</span><span lang="ar" dir="rtl">المزيد عن الفيصل</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section class="wrap area" id="questions">
-      <h2 class="heading"><span>Common questions</span><span lang="ar" dir="rtl">أسئلة شائعة</span></h2>
+    <div><h2 ><span data-en="Lab supply lists">طلبات المخبر</span></h2></div>
+  </a></div><a class="button outline cta" href="guides.html"><span data-en="Explore guides">تصفّح الأدلّة</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section class="wrap area" id="about">
+  <h2 class="heading" data-en="About Al-Faisal">عن الفيصل</h2>
+  <div class="profile">
+    <div>
+      <h3 data-en="Al-Faisal Dental Supplies">الفيصل لتجهيزات طب الأسنان</h3>
+      <p data-en="Dr. Mokhles Al-Faisal">الدكتور مخلص الفيصل</p>
+      <p data-en="Based in Homs, Syria, we supply dental practices and laboratories with instruments, equipment and everyday materials. Our catalog helps you prepare a list, from a single mirror to a full set of impression trays.">في حمص، سوريا، نوفّر لعيادات الأسنان ومخابرها ما تحتاجه من أدوات وأجهزة ومواد للاستخدام اليومي. يساعدك الدليل على إعداد قائمة باحتياجاتك، من مرآة الفحص إلى مجموعة كاملة من طوابع الأسنان.</p>
+    </div>
+    <img src="images/mark.svg" width="160" height="148" alt="">
+  </div>
+<a class="button outline cta" href="about.html"><span data-en="More about us">المزيد عن الفيصل</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section class="wrap area" id="questions">
+      <h2 class="heading"><span data-en="Common questions">أسئلة شائعة</span></h2>
       <details>
-        <summary><span>How do I make a list?</span><span lang="ar" dir="rtl">كيف أعدّ قائمة احتياجاتي؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
-        <p class="pair"><span>Open a product, select an option and choose a quantity. Add it to your list, then use the clipboard icon at the top to review your selections.</span><span lang="ar" dir="rtl">افتح صفحة المنتج، وحدّد المواصفات والكمية ثم أضفه إلى قائمتك. لمراجعة ما اخترته، اضغط على رمز القائمة أعلى الصفحة.</span></p>
+        <summary><span data-en="How do I make a list?">كيف أعدّ قائمة احتياجاتي؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
+        <p class="answer"><span data-en="Open a product, select an option and choose a quantity. Add it to your list, then use the clipboard icon at the top to review your selections.">افتح صفحة المنتج، وحدّد المواصفات والكمية ثم أضفه إلى قائمتك. لمراجعة ما اخترته، اضغط على رمز القائمة أعلى الصفحة.</span></p>
       </details>
       <details>
-        <summary><span>Can I place an order here?</span><span lang="ar" dir="rtl">هل يمكنني الطلب عبر الموقع؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
-        <p class="pair"><span>The catalog helps you prepare an inquiry. Copy, download or print your list to share with us. Nothing is sent or reserved automatically.</span><span lang="ar" dir="rtl">يمكنك إعداد قائمة للاستفسار عن المنتجات ثم نسخها أو تنزيلها أو طباعتها لمشاركتها معنا. لا يرسل الموقع طلبك ولا يحجز المنتجات تلقائيًا.</span></p>
+        <summary><span data-en="Can I place an order here?">هل يمكنني الطلب عبر الموقع؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
+        <p class="answer"><span data-en="The catalog helps you prepare an inquiry. Copy, download or print your list to share with us. Nothing is sent or reserved automatically.">يمكنك إعداد قائمة للاستفسار عن المنتجات ثم نسخها أو تنزيلها أو طباعتها لمشاركتها معنا. لا يرسل الموقع طلبك ولا يحجز المنتجات تلقائيًا.</span></p>
       </details>
       <details>
-        <summary><span>Where can I find prices?</span><span lang="ar" dir="rtl">كيف أعرف الأسعار؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
-        <p class="pair"><span>We confirm prices and availability for each inquiry. Include the size, shade or model you need in your notes to help us quote the right item.</span><span lang="ar" dir="rtl">نحدّد السعر ونؤكّد التوافر عند الاستفسار. اذكر في الملاحظات المقاس أو اللون أو الطراز المطلوب لنقدّم لك عرض سعر مناسبًا.</span></p>
+        <summary><span data-en="Where can I find prices?">كيف أعرف الأسعار؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
+        <p class="answer"><span data-en="We confirm prices and availability for each inquiry. Include the size, shade or model you need in your notes to help us quote the right item.">نحدّد السعر ونؤكّد التوافر عند الاستفسار. اذكر في الملاحظات المقاس أو اللون أو الطراز المطلوب لنقدّم لك عرض سعر مناسبًا.</span></p>
       </details>
       <details>
-        <summary><span>Will my list be saved?</span><span lang="ar" dir="rtl">هل تُحفظ قائمتي؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
-        <p class="pair"><span>Your list stays in this browser when local storage is available. Download a copy before clearing your browser data or switching devices.</span><span lang="ar" dir="rtl">تبقى قائمتك في هذا المتصفح إذا كان التخزين المحلي متاحًا. نزّل نسخة منها قبل مسح بيانات المتصفح أو الانتقال إلى جهاز آخر.</span></p>
+        <summary><span data-en="Will my list be saved?">هل تُحفظ قائمتي؟</span> <svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg></summary>
+        <p class="answer"><span data-en="Your list stays in this browser when local storage is available. Download a copy before clearing your browser data or switching devices.">تبقى قائمتك في هذا المتصفح إذا كان التخزين المحلي متاحًا. نزّل نسخة منها قبل مسح بيانات المتصفح أو الانتقال إلى جهاز آخر.</span></p>
       </details>
-    <a class="button outline cta" href="faq.html"><span>All questions</span><span lang="ar" dir="rtl">كل الأسئلة</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section>
+    <a class="button outline cta" href="faq.html"><span data-en="All questions">كل الأسئلة</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section>
   </main>
   <footer class="wrap">
-    <div class="footer-links"><a href="index.html" aria-current="page"><span>Home</span><span lang="ar" dir="rtl">الرئيسية</span></a><a href="catalog.html"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a><a href="clinic-lists.html"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a><a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a><a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a><a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a></div>
+    <div class="footer-links"><a href="index.html" aria-current="page"><span data-en="Home">الرئيسية</span></a><a href="catalog.html"><span data-en="Catalog">المنتجات</span></a><a href="clinic-lists.html"><span data-en="Clinic lists">قوائم العيادة</span></a><a href="guides.html"><span data-en="Guides">أدلّة الشراء</span></a><a href="about.html"><span data-en="About us">عن الفيصل</span></a><a href="faq.html"><span data-en="FAQ">أسئلة شائعة</span></a></div>
     <div class="heritage">
-      <p>Homs, Syria<br><strong>Since 1990</strong></p>
-      <a class="round" href="#top" aria-label="Back to top / العودة للأعلى"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <p lang="ar" dir="rtl">حمص، سوريا<br><strong>منذ عام ١٩٩٠</strong></p>
+      <div><p data-en="Homs, Syria">حمص، سوريا</p><strong data-en="Since 1990">منذ عام ١٩٩٠</strong></div>
+      <p class="copyright" data-en="© Al-Faisal Dental Supplies">© الفيصل لتجهيزات طب الأسنان</p>
+      <a class="round" href="#top" aria-label="العودة للأعلى" data-en-aria-label="Back to top"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     </div>
-    <p class="pair copyright"><span>© Al-Faisal Dental Supplies</span><span lang="ar" dir="rtl">الفيصل لتجهيزات طب الأسنان</span></p>
   </footer>
-
   <dialog id="nav" aria-labelledby="nav-title">
-    <div class="bar"><h2 class="duo" id="nav-title"><span>Menu</span><span lang="ar" dir="rtl">القائمة</span></h2><button class="round" data-close aria-label="Close / إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div class="bar"><h2 id="nav-title"><span data-en="Menu">القائمة</span></h2><button class="round" data-close aria-label="إغلاق" data-en-aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
     <nav>
-      <a href="index.html" aria-current="page"><span>Home</span><span lang="ar" dir="rtl">الرئيسية</span></a>
-      <a href="catalog.html"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a>
-      <a href="clinic-lists.html"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a>
-      <a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a>
-      <a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a>
-      <a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a>
-      <button data-list><span>Inquiry list</span><span lang="ar" dir="rtl">قائمة الاستفسار</span></button>
+      <a href="index.html" aria-current="page"><span data-en="Home">الرئيسية</span></a>
+      <a href="catalog.html"><span data-en="Catalog">المنتجات</span></a>
+      <a href="clinic-lists.html"><span data-en="Clinic lists">قوائم العيادة</span></a>
+      <a href="guides.html"><span data-en="Guides">أدلّة الشراء</span></a>
+      <a href="about.html"><span data-en="About us">عن الفيصل</span></a>
+      <a href="faq.html"><span data-en="FAQ">أسئلة شائعة</span></a>
+      <button data-list><span data-en="Inquiry list">قائمة الاستفسار</span></button>
     </nav>
   </dialog>
   <dialog id="basket" aria-labelledby="list-title">
-    <div class="bar"><h2 class="duo" id="list-title"><span>Inquiry list</span><span lang="ar" dir="rtl">قائمة الاستفسار</span></h2><button class="round" data-close aria-label="Close / إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div class="bar"><h2 id="list-title"><span data-en="Inquiry list">قائمة الاستفسار</span></h2><button class="round" data-close aria-label="إغلاق" data-en-aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
     <div id="lines"></div>
     <div id="export">
-      <label class="pair" for="notes"><span>Notes</span><span lang="ar" dir="rtl">ملاحظات</span></label>
-      <textarea id="notes" rows="3" maxlength="1200" dir="auto" placeholder="Size, shade, model…   /   المقاس، اللون، الطراز…"></textarea>
-      <p class="pair note"><span>Save a copy to share. Your list has not been sent.</span><span lang="ar" dir="rtl">احفظ نسخة لمشاركتها. لم تُرسل القائمة بعد.</span></p>
+      <label  for="notes"><span data-en="Notes">ملاحظات</span></label>
+      <textarea id="notes" rows="3" maxlength="1200" dir="auto" placeholder="المقاس، اللون، الطراز…" data-en-placeholder="Size, shade, model…"></textarea>
+      <p class="note"><span data-en="Save a copy to share. Your list has not been sent.">احفظ نسخة لمشاركتها. لم تُرسل القائمة بعد.</span></p>
       <div class="actions">
-        <button class="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg> <span>Copy</span><span lang="ar" dir="rtl">نسخ</span></button>
-        <button class="button outline" id="download"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> <span>Save</span><span lang="ar" dir="rtl">تنزيل</span></button>
-        <button class="button outline" id="print"><svg class="ico" aria-hidden="true"><use href="#i-print"></use></svg> <span>Print</span><span lang="ar" dir="rtl">طباعة</span></button>
+        <button class="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg> <span data-en="Copy">نسخ</span></button>
+        <button class="button outline" id="download"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> <span data-en="Save">تنزيل</span></button>
+        <button class="button outline" id="print"><svg class="ico" aria-hidden="true"><use href="#i-print"></use></svg> <span data-en="Print">طباعة</span></button>
       </div>
-      <textarea hidden id="manual" readonly rows="6" aria-label="Copy manually / انسخ يدويًا"></textarea>
+      <textarea hidden id="manual" readonly rows="6" aria-label="انسخ يدويًا" data-en-aria-label="Copy manually"></textarea>
       <p role="status" id="feedback"></p>
     </div>
-    <a class="button outline" data-browse href="catalog.html"><span>Browse catalog</span><span lang="ar" dir="rtl">تصفّح المنتجات</span></a>
+    <a class="button outline" data-browse href="catalog.html"><span data-en="Browse catalog">تصفّح المنتجات</span></a>
   </dialog>
   <div id="printout"></div>
 </body>

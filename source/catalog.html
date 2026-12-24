@@ -1,19 +1,19 @@
     <section class="wrap area" id="catalog">
-      <h1 class="heading"><span>Product catalog</span><span lang="ar" dir="rtl">دليل المنتجات</span></h1>
-      <p class="pair intro"><span>Sample products only. Please confirm availability and specifications.</span><span lang="ar" dir="rtl">هذه نماذج من منتجاتنا. يُرجى التأكّد من التوافر والمواصفات.</span></p>
-      <noscript><p class="pair"><span>Enable JavaScript to search and save your list.</span><span lang="ar" dir="rtl">فعّل جافاسكربت للبحث وحفظ قائمتك.</span></p></noscript>
+      <h1 class="heading"><span data-en="Product catalog">دليل المنتجات</span></h1>
+      <p class="intro"><span data-en="Sample products only. Please confirm availability and specifications.">هذه نماذج من منتجاتنا. يُرجى التأكّد من التوافر والمواصفات.</span></p>
+      <noscript><p class="placeholder"><span data-en="Enable JavaScript to search and save your list.">فعّل جافاسكربت للبحث وحفظ قائمتك.</span></p></noscript>
       <div class="search">
         <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
-        <input type="search" dir="auto" id="query" aria-label="Search products in English or Arabic / ابحث بالعربية أو الإنكليزية" autocomplete="off">
-        <label for="query" class="pair"><span>Search products</span><span lang="ar" dir="rtl">ابحث عن منتج</span></label>
-        <button type="button" id="reset-query" class="round" aria-label="Clear search / مسح البحث" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        <input type="search" dir="auto" id="query" aria-label="ابحث بالعربية أو الإنكليزية" data-en-aria-label="Search products in English or Arabic" autocomplete="off">
+        <label for="query" class="placeholder"><span data-en="Search products">ابحث عن منتج</span></label>
+        <button type="button" id="reset-query" class="round" aria-label="مسح البحث" data-en-aria-label="Clear search" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
       </div>
-      <div id="filters" role="group" aria-label="Categories / الفئات"></div>
-      <div id="result-status" class="pair status" role="status"></div>
+      <div id="filters" role="group" aria-label="الفئات" data-en-aria-label="Categories"></div>
+      <div id="result-status" class="status" role="status"></div>
       <div id="grid">{{cards}}</div>
       <div id="no-results" hidden>
-        <h3 class="duo"><span>No matching products</span><span lang="ar" dir="rtl">لا توجد منتجات مطابقة</span></h3>
-        <button class="button outline" id="clear"><span>Clear filters</span><span lang="ar" dir="rtl">عرض الكل</span></button>
+        <h3 ><span data-en="No matching products">لا توجد منتجات مطابقة</span></h3>
+        <button class="button outline" id="clear"><span data-en="Clear filters">عرض الكل</span></button>
       </div>
 
     </section>
