@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clinic lists | قوائم العيادة – Al-Faisal</title>
+  <meta name="description" content="Choose a list and uncheck anything you already have. Set the option and pack count for each remaining item, then add your selection to one inquiry. اختر قائمة وألغِ تحديد الأصناف المتوفّرة لديك. حدّد المواصفات وعدد العبوات لكل صنف ثم أضف ما اخترته إلى قائمة الاستفسار.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="products.js?v=2"></script>
+  <link rel="stylesheet" href="pages.css?v=2">
+  <script defer src="app.js?v=2"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v16q0 1 1 1h14q1 0 1-1V5q0-1-1-1h-3M8 11h8m-8 5h6"/><rect x="8" y="2" width="8" height="4" rx="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 17H2V9h20v8h-4M6 14h12v8H6zM17 11.5h1"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content / <span lang="ar" dir="rtl">انتقل إلى المحتوى</span></a>
+  <header id="header">
+    <div class="mast">
+      <button class="menu" id="open-menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg><span class="ml"><span>Menu</span><span lang="ar" dir="rtl">القائمة</span></span></button>
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" width="828" height="148" alt="Al-Faisal Dental Supplies | الفيصل لتجهيزات طب الأسنان">
+        <span class="owner"><span>Dr. Mokhles Al-Faisal</span><span lang="ar" dir="rtl">الدكتور مخلص الفيصل</span></span>
+      </a>
+      <div class="tools">
+        <a id="open-search" href="catalog.html#query" class="round" aria-label="Search / بحث" title="Search / بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></a>
+        <button id="open-list" aria-haspopup="dialog" class="round" aria-label="Inquiry list / قائمة الاستفسار" title="Inquiry list / قائمة الاستفسار"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg><span id="amount">0</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="rail" role="navigation" aria-label="Sections / أقسام الموقع"><a href="catalog.html"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a><a href="clinic-lists.html" aria-current="page"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a><a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a><a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a><a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a></div>
+  <main id="main">
+<section class="wrap area"><h1 class="heading"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></h1><p class="pair intro"><span>Choose a list and uncheck anything you already have. Set the option and pack count for each remaining item, then add your selection to one inquiry.</span><span lang="ar" dir="rtl">اختر قائمة وألغِ تحديد الأصناف المتوفّرة لديك. حدّد المواصفات وعدد العبوات لكل صنف ثم أضف ما اخترته إلى قائمة الاستفسار.</span></p><div class="jump"><a href="#exam" class="duo"><span>Exam instruments</span><span lang="ar" dir="rtl">أدوات الفحص</span></a><a href="#daily" class="duo"><span>Everyday supplies</span><span lang="ar" dir="rtl">احتياجات يومية</span></a><a href="#restorative" class="duo"><span>Restorative supplies</span><span lang="ar" dir="rtl">مواد الترميم</span></a><a href="#bench" class="duo"><span>Lab bench</span><span lang="ar" dir="rtl">طاولة المخبر</span></a></div><form id="exam" class="kit">
+    <h2 class="heading"><span>Exam instruments</span><span lang="ar" dir="rtl">أدوات الفحص</span></h2><p class="pair intro"><span>Count the instruments already in each set, then select only the pieces you want to replace.</span><span lang="ar" dir="rtl">راجع عدد الأدوات في كل مجموعة فحص، ثم حدّد القطع التي تريد استبدالها فقط.</span></p>
+    <div class="supply" data-code="mirror">
+        <input type="checkbox" checked aria-label="Dental mirror / مرآة فحص">
+        <a href="product-mirror.html"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 0%"></span><div><strong class="pair"><span>Dental mirror</span><span lang="ar" dir="rtl">مرآة فحص</span></strong><p class="pair unit"><span>1 mirror</span><span lang="ar" dir="rtl">مرآة واحدة</span></p></div></a>
+        <select aria-label="Dental mirror options / خيارات مرآة فحص">
+          <option value="0">No. 4 / رقم ٤</option><option value="1">No. 5 / رقم ٥</option>
+        </select>
+        <input type="number" aria-label="Dental mirror quantity / كمية مرآة فحص" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="forceps">
+        <input type="checkbox" checked aria-label="College tweezers / ملقط قطني">
+        <a href="product-forceps.html"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:100% 0%"></span><div><strong class="pair"><span>College tweezers</span><span lang="ar" dir="rtl">ملقط قطني</span></strong><p class="pair unit"><span>1 pair</span><span lang="ar" dir="rtl">ملقط واحد</span></p></div></a>
+        <select aria-label="College tweezers options / خيارات ملقط قطني">
+          <option value="0">Serrated / مسنّن</option><option value="1">Smooth / أملس</option>
+        </select>
+        <input type="number" aria-label="College tweezers quantity / كمية ملقط قطني" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="explorer">
+        <input type="checkbox" checked aria-label="Dental explorer / مسبار فحص">
+        <a href="product-explorer.html"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 100%"></span><div><strong class="pair"><span>Dental explorer</span><span lang="ar" dir="rtl">مسبار فحص</span></strong><p class="pair unit"><span>1 explorer</span><span lang="ar" dir="rtl">مسبار واحد</span></p></div></a>
+        <select aria-label="Dental explorer options / خيارات مسبار فحص">
+          <option value="0">Slim handle / مقبض رفيع</option><option value="1">Wide handle / مقبض عريض</option>
+        </select>
+        <input type="number" aria-label="Dental explorer quantity / كمية مسبار فحص" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="probe">
+        <input type="checkbox" checked aria-label="Periodontal probe / مسبار لثوي">
+        <a href="product-probe.html"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:100% 100%"></span><div><strong class="pair"><span>Periodontal probe</span><span lang="ar" dir="rtl">مسبار لثوي</span></strong><p class="pair unit"><span>1 probe</span><span lang="ar" dir="rtl">مسبار واحد</span></p></div></a>
+        <select aria-label="Periodontal probe options / خيارات مسبار لثوي">
+          <option value="0">UNC-15</option><option value="1">Williams / ويليامز</option>
+        </select>
+        <input type="number" aria-label="Periodontal probe quantity / كمية مسبار لثوي" min="1" max="999" required value="1" inputmode="numeric">
+      </div>
+    <p class="pair warning" role="alert"></p>
+    <button class="button cta" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg><span>Add selected</span><span lang="ar" dir="rtl">أضف المحدّد</span></button>
+  </form><form id="daily" class="kit">
+    <h2 class="heading"><span>Everyday supplies</span><span lang="ar" dir="rtl">احتياجات يومية</span></h2><p class="pair intro"><span>Choose box sizes and colours for the next restock. Add a second glove size from its product page.</span><span lang="ar" dir="rtl">اختر المقاسات والألوان للدفعة المقبلة. يمكنك إضافة مقاس آخر للقفازات من صفحة المنتج.</span></p>
+    <div class="supply" data-code="gloves">
+        <input type="checkbox" checked aria-label="Nitrile gloves / قفازات نتريل">
+        <a href="product-gloves.html"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 0%"></span><div><strong class="pair"><span>Nitrile gloves</span><span lang="ar" dir="rtl">قفازات نتريل</span></strong><p class="pair unit"><span>100 gloves</span><span lang="ar" dir="rtl">١٠٠ قفاز</span></p></div></a>
+        <select aria-label="Nitrile gloves options / خيارات قفازات نتريل">
+          <option value="0">Small / صغير</option><option value="1">Medium / متوسط</option><option value="2">Large / كبير</option><option value="3">XL / كبير جدًا</option>
+        </select>
+        <input type="number" aria-label="Nitrile gloves quantity / كمية قفازات نتريل" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="masks">
+        <input type="checkbox" checked aria-label="Face masks / كمامات">
+        <a href="product-masks.html"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:100% 0%"></span><div><strong class="pair"><span>Face masks</span><span lang="ar" dir="rtl">كمامات</span></strong><p class="pair unit"><span>50 masks</span><span lang="ar" dir="rtl">٥٠ كمامة</span></p></div></a>
+        <select aria-label="Face masks options / خيارات كمامات">
+          <option value="0">Blue / أزرق</option><option value="1">White / أبيض</option>
+        </select>
+        <input type="number" aria-label="Face masks quantity / كمية كمامات" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="bibs">
+        <input type="checkbox" checked aria-label="Patient bibs / مراييل للمرضى">
+        <a href="product-bibs.html"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 100%"></span><div><strong class="pair"><span>Patient bibs</span><span lang="ar" dir="rtl">مراييل للمرضى</span></strong><p class="pair unit"><span>125 bibs</span><span lang="ar" dir="rtl">١٢٥ مريلة</span></p></div></a>
+        <select aria-label="Patient bibs options / خيارات مراييل للمرضى">
+          <option value="0">Mint / أخضر فاتح</option><option value="1">Sky blue / أزرق سماوي</option><option value="2">White / أبيض</option>
+        </select>
+        <input type="number" aria-label="Patient bibs quantity / كمية مراييل للمرضى" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="cotton">
+        <input type="checkbox" checked aria-label="Cotton rolls / لفافات قطنية">
+        <a href="product-cotton.html"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:100% 0%"></span><div><strong class="pair"><span>Cotton rolls</span><span lang="ar" dir="rtl">لفافات قطنية</span></strong><p class="pair unit"><span>100 rolls</span><span lang="ar" dir="rtl">١٠٠ لفافة</span></p></div></a>
+        <select aria-label="Cotton rolls options / خيارات لفافات قطنية">
+          <option value="0">No. 1 / رقم ١</option><option value="1">No. 2 / رقم ٢</option><option value="2">No. 3 / رقم ٣</option>
+        </select>
+        <input type="number" aria-label="Cotton rolls quantity / كمية لفافات قطنية" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="suction">
+        <input type="checkbox" checked aria-label="Saliva ejectors / شافطات لعاب">
+        <a href="product-suction.html"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:0% 0%"></span><div><strong class="pair"><span>Saliva ejectors</span><span lang="ar" dir="rtl">شافطات لعاب</span></strong><p class="pair unit"><span>100 tubes</span><span lang="ar" dir="rtl">١٠٠ أنبوب</span></p></div></a>
+        <select aria-label="Saliva ejectors options / خيارات شافطات لعاب">
+          <option value="0">12 cm / ١٢ سم</option><option value="1">15 cm / ١٥ سم</option>
+        </select>
+        <input type="number" aria-label="Saliva ejectors quantity / كمية شافطات لعاب" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="pouches">
+        <input type="checkbox" checked aria-label="Sterilization pouches / أكياس تعقيم">
+        <a href="product-pouches.html"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:100% 100%"></span><div><strong class="pair"><span>Sterilization pouches</span><span lang="ar" dir="rtl">أكياس تعقيم</span></strong><p class="pair unit"><span>200 pouches</span><span lang="ar" dir="rtl">٢٠٠ كيس</span></p></div></a>
+        <select aria-label="Sterilization pouches options / خيارات أكياس تعقيم">
+          <option value="0">90 × 260 mm / ٩٠ × ٢٦٠ مم</option><option value="1">135 × 280 mm / ١٣٥ × ٢٨٠ مم</option>
+        </select>
+        <input type="number" aria-label="Sterilization pouches quantity / كمية أكياس تعقيم" min="1" max="999" required value="1" inputmode="numeric">
+      </div>
+    <p class="pair warning" role="alert"></p>
+    <button class="button cta" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg><span>Add selected</span><span lang="ar" dir="rtl">أضف المحدّد</span></button>
+  </form><form id="restorative" class="kit">
+    <h2 class="heading"><span>Restorative supplies</span><span lang="ar" dir="rtl">مواد الترميم</span></h2><p class="pair intro"><span>Start with a shade and applicator size. Leave out any tools your clinic already has.</span><span lang="ar" dir="rtl">ابدأ بدرجة اللون ومقاس فرشاة التطبيق. ألغِ اختيار الأدوات المتوفّرة لديك في العيادة.</span></p>
+    <div class="supply" data-code="resin">
+        <input type="checkbox" checked aria-label="Composite resin / حشوة كومبوزيت">
+        <a href="product-resin.html"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 0%"></span><div><strong class="pair"><span>Composite resin</span><span lang="ar" dir="rtl">حشوة كومبوزيت</span></strong><p class="pair unit"><span>4 g syringe</span><span lang="ar" dir="rtl">محقنة ٤ غ</span></p></div></a>
+        <select aria-label="Composite resin options / خيارات حشوة كومبوزيت">
+          <option value="0">A1</option><option value="1">A2</option><option value="2">A3</option><option value="3">B1</option>
+        </select>
+        <input type="number" aria-label="Composite resin quantity / كمية حشوة كومبوزيت" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="brushes">
+        <input type="checkbox" checked aria-label="Microbrushes / فُرَش دقيقة">
+        <a href="product-brushes.html"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:0% 100%"></span><div><strong class="pair"><span>Microbrushes</span><span lang="ar" dir="rtl">فُرَش دقيقة</span></strong><p class="pair unit"><span>100 brushes</span><span lang="ar" dir="rtl">١٠٠ فرشاة</span></p></div></a>
+        <select aria-label="Microbrushes options / خيارات فُرَش دقيقة">
+          <option value="0">Regular / عادي</option><option value="1">Fine / دقيق</option><option value="2">Extra fine / فائق الدقة</option>
+        </select>
+        <input type="number" aria-label="Microbrushes quantity / كمية فُرَش دقيقة" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="shade">
+        <input type="checkbox" checked aria-label="Shade guide / دليل ألوان الأسنان">
+        <a href="product-shade.html"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 100%"></span><div><strong class="pair"><span>Shade guide</span><span lang="ar" dir="rtl">دليل ألوان الأسنان</span></strong><p class="pair unit"><span>1 guide</span><span lang="ar" dir="rtl">دليل واحد</span></p></div></a>
+        <select aria-label="Shade guide options / خيارات دليل ألوان الأسنان">
+          <option value="0">16 shades / ١٦ درجة</option><option value="1">Grouped shades / مجموعات لونية</option>
+        </select>
+        <input type="number" aria-label="Shade guide quantity / كمية دليل ألوان الأسنان" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="pad">
+        <input type="checkbox" checked aria-label="Mixing pad / دفتر خلط">
+        <a href="product-pad.html"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:100% 100%"></span><div><strong class="pair"><span>Mixing pad</span><span lang="ar" dir="rtl">دفتر خلط</span></strong><p class="pair unit"><span>50 sheets</span><span lang="ar" dir="rtl">٥٠ ورقة</span></p></div></a>
+        <select aria-label="Mixing pad options / خيارات دفتر خلط">
+          <option value="0">5 × 5 cm / ٥ × ٥ سم</option><option value="1">7 × 10 cm / ٧ × ١٠ سم</option>
+        </select>
+        <input type="number" aria-label="Mixing pad quantity / كمية دفتر خلط" min="1" max="999" required value="1" inputmode="numeric">
+      </div>
+    <p class="pair warning" role="alert"></p>
+    <button class="button cta" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg><span>Add selected</span><span lang="ar" dir="rtl">أضف المحدّد</span></button>
+  </form><form id="bench" class="kit">
+    <h2 class="heading"><span>Lab bench</span><span lang="ar" dir="rtl">طاولة المخبر</span></h2><p class="pair intro"><span>Choose capacities, grades and model sizes for your bench. Use the inquiry notes for precise measurements.</span><span lang="ar" dir="rtl">اختر السعة ودرجة القساوة ومقاس المثال بحسب احتياجات المخبر. أضف القياسات الدقيقة في ملاحظات القائمة.</span></p>
+    <div class="supply" data-code="bowl">
+        <input type="checkbox" checked aria-label="Mixing bowl / وعاء خلط">
+        <a href="product-bowl.html"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:0% 0%"></span><div><strong class="pair"><span>Mixing bowl</span><span lang="ar" dir="rtl">وعاء خلط</span></strong><p class="pair unit"><span>1 bowl</span><span lang="ar" dir="rtl">وعاء واحد</span></p></div></a>
+        <select aria-label="Mixing bowl options / خيارات وعاء خلط">
+          <option value="0">Small, 250 ml / صغير، ٢٥٠ مل</option><option value="1">Large, 500 ml / كبير، ٥٠٠ مل</option>
+        </select>
+        <input type="number" aria-label="Mixing bowl quantity / كمية وعاء خلط" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="spatula">
+        <input type="checkbox" checked aria-label="Mixing spatula / مِبسط خلط">
+        <a href="product-spatula.html"><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:100% 0%"></span><div><strong class="pair"><span>Mixing spatula</span><span lang="ar" dir="rtl">مِبسط خلط</span></strong><p class="pair unit"><span>1 spatula</span><span lang="ar" dir="rtl">مِبسط واحد</span></p></div></a>
+        <select aria-label="Mixing spatula options / خيارات مِبسط خلط">
+          <option value="0">Narrow / رفيع</option><option value="1">Wide / عريض</option>
+        </select>
+        <input type="number" aria-label="Mixing spatula quantity / كمية مِبسط خلط" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="wax">
+        <input type="checkbox" checked aria-label="Baseplate wax / شمع صفائح">
+        <a href="product-wax.html"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:100% 0%"></span><div><strong class="pair"><span>Baseplate wax</span><span lang="ar" dir="rtl">شمع صفائح</span></strong><p class="pair unit"><span>500 g box</span><span lang="ar" dir="rtl">علبة ٥٠٠ غ</span></p></div></a>
+        <select aria-label="Baseplate wax options / خيارات شمع صفائح">
+          <option value="0">Soft / طري</option><option value="1">Medium / متوسط</option><option value="2">Hard / قاسٍ</option>
+        </select>
+        <input type="number" aria-label="Baseplate wax quantity / كمية شمع صفائح" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="model">
+        <input type="checkbox" checked aria-label="Study model / مثال دراسي">
+        <a href="product-model.html"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:0% 100%"></span><div><strong class="pair"><span>Study model</span><span lang="ar" dir="rtl">مثال دراسي</span></strong><p class="pair unit"><span>1 arch</span><span lang="ar" dir="rtl">فك واحد</span></p></div></a>
+        <select aria-label="Study model options / خيارات مثال دراسي">
+          <option value="0">Upper / علوي</option><option value="1">Lower / سفلي</option>
+        </select>
+        <input type="number" aria-label="Study model quantity / كمية مثال دراسي" min="1" max="999" required value="1" inputmode="numeric">
+      </div><div class="supply" data-code="articulator">
+        <input type="checkbox" checked aria-label="Articulator / مُطبِق سنّي">
+        <a href="product-articulator.html"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:100% 100%"></span><div><strong class="pair"><span>Articulator</span><span lang="ar" dir="rtl">مُطبِق سنّي</span></strong><p class="pair unit"><span>1 unit</span><span lang="ar" dir="rtl">مُطبِق واحد</span></p></div></a>
+        <select aria-label="Articulator options / خيارات مُطبِق سنّي">
+          <option value="0">Small frame / إطار صغير</option><option value="1">Large frame / إطار كبير</option>
+        </select>
+        <input type="number" aria-label="Articulator quantity / كمية مُطبِق سنّي" min="1" max="999" required value="1" inputmode="numeric">
+      </div>
+    <p class="pair warning" role="alert"></p>
+    <button class="button cta" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-add"></use></svg><span>Add selected</span><span lang="ar" dir="rtl">أضف المحدّد</span></button>
+  </form><p class="pair disclaimer"><span>Illustrative products. Confirm specifications and availability before ordering.</span><span lang="ar" dir="rtl">المنتجات المعروضة نماذج توضيحية. تأكّد من المواصفات والتوافر قبل الطلب.</span></p></section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-links"><a href="index.html"><span>Home</span><span lang="ar" dir="rtl">الرئيسية</span></a><a href="catalog.html"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a><a href="clinic-lists.html" aria-current="page"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a><a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a><a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a><a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a></div>
+    <div class="heritage">
+      <p>Homs, Syria<br><strong>Since 1990</strong></p>
+      <a class="round" href="#top" aria-label="Back to top / العودة للأعلى"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <p lang="ar" dir="rtl">حمص، سوريا<br><strong>منذ عام ١٩٩٠</strong></p>
+    </div>
+    <p class="pair copyright"><span>© Al-Faisal Dental Supplies</span><span lang="ar" dir="rtl">الفيصل لتجهيزات طب الأسنان</span></p>
+  </footer>
+
+  <dialog id="nav" aria-labelledby="nav-title">
+    <div class="bar"><h2 class="duo" id="nav-title"><span>Menu</span><span lang="ar" dir="rtl">القائمة</span></h2><button class="round" data-close aria-label="Close / إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <nav>
+      <a href="index.html"><span>Home</span><span lang="ar" dir="rtl">الرئيسية</span></a>
+      <a href="catalog.html"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a>
+      <a href="clinic-lists.html" aria-current="page"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a>
+      <a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a>
+      <a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a>
+      <a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a>
+      <button data-list><span>Inquiry list</span><span lang="ar" dir="rtl">قائمة الاستفسار</span></button>
+    </nav>
+  </dialog>
+  <dialog id="basket" aria-labelledby="list-title">
+    <div class="bar"><h2 class="duo" id="list-title"><span>Inquiry list</span><span lang="ar" dir="rtl">قائمة الاستفسار</span></h2><button class="round" data-close aria-label="Close / إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div id="lines"></div>
+    <div id="export">
+      <label class="pair" for="notes"><span>Notes</span><span lang="ar" dir="rtl">ملاحظات</span></label>
+      <textarea id="notes" rows="3" maxlength="1200" dir="auto" placeholder="Size, shade, model…   /   المقاس، اللون، الطراز…"></textarea>
+      <p class="pair note"><span>Save a copy to share. Your list has not been sent.</span><span lang="ar" dir="rtl">احفظ نسخة لمشاركتها. لم تُرسل القائمة بعد.</span></p>
+      <div class="actions">
+        <button class="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg> <span>Copy</span><span lang="ar" dir="rtl">نسخ</span></button>
+        <button class="button outline" id="download"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> <span>Save</span><span lang="ar" dir="rtl">تنزيل</span></button>
+        <button class="button outline" id="print"><svg class="ico" aria-hidden="true"><use href="#i-print"></use></svg> <span>Print</span><span lang="ar" dir="rtl">طباعة</span></button>
+      </div>
+      <textarea hidden id="manual" readonly rows="6" aria-label="Copy manually / انسخ يدويًا"></textarea>
+      <p role="status" id="feedback"></p>
+    </div>
+    <a class="button outline" data-browse href="catalog.html"><span>Browse catalog</span><span lang="ar" dir="rtl">تصفّح المنتجات</span></a>
+  </dialog>
+  <div id="printout"></div>
+</body>
+</html>

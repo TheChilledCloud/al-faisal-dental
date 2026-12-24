@@ -5,7 +5,8 @@ const categories = {
   instruments: ['Instruments', 'أدوات'],
   equipment: ['Equipment', 'أجهزة'],
   consumables: ['Consumables', 'مستهلكات'],
-  materials: ['Materials', 'مواد']
+  materials: ['Materials', 'مواد'],
+  lab: ['Lab', 'المخبر']
 };
 
 const products = [
@@ -136,5 +137,103 @@ const products = [
     unit: ['1 unit', 'جهاز واحد'],
     variants: [['2 litres', '٢ لتر'], ['3 litres', '٣ لترات']],
     keywords: 'bath tank ultrasound فوق صوتي أمواج تنظيف التراسونيك'
+  },
+  {
+    id: 'bowl', category: 'lab', photo: 0,
+    name: ['Mixing bowl','وعاء خلط'],
+    description: ['A flexible bowl with a rounded base for mixing dental plaster or impression materials. Each size is listed by capacity.', 'وعاء مرن بقاعدة مستديرة لخلط الجبس أو مواد الطبعات. يمكنك اختيار الحجم حسب سعة الوعاء.'],
+    unit: ['1 bowl','وعاء واحد'],
+    variants: [['Small, 250 ml','صغير، ٢٥٠ مل'],['Large, 500 ml','كبير، ٥٠٠ مل']],
+    keywords: 'rubber silicone plaster alginate جبس ألجينات طاسة مطاط'
+  },
+  {
+    id: 'suction', category: 'consumables', sheet:'chairside', photo:0,
+    name: ['Saliva ejectors','شافطات لعاب'],
+    description: ['Flexible suction tubes with slotted tips. The options refer to the length of each tube before bending.', 'أنابيب شفط مرنة برؤوس ذات فتحات جانبية. يشير المقاس إلى طول الأنبوب قبل ثنيه.'],
+    unit: ['100 tubes','١٠٠ أنبوب'],
+    variants: [['12 cm','١٢ سم'],['15 cm','١٥ سم']],
+    keywords: 'suction tips ejector tube مصاصة شفاط شفط ريق لعاب'
+  },
+  {
+    id: 'scissors', category: 'instruments', sheet:'bench', photo:0,
+    name: ['Fine scissors','مقص دقيق'],
+    description: ['Compact metal scissors with slim blades and two finger loops. Choose the tip profile and specify a preferred length in the notes.', 'مقص معدني صغير بشفرتين رفيعتين وحلقتين للأصابع. اختر شكل الطرف واذكر الطول الذي تفضّله في الملاحظات.'],
+    unit: ['1 pair','مقص واحد'],
+    variants: [['Straight','مستقيم'],['Curved','منحنٍ']],
+    keywords: 'scissor curved straight مقصات معقوف'
+  },
+  {
+    id: 'camera', category: 'equipment', sheet:'bench', photo:3,
+    name: ['Oral camera','كاميرا فموية'],
+    description: ['A pen-shaped camera with a small lens and a ring of lights at the tip. Choose the connection type for the display in your clinic.', 'كاميرا بشكل قلم، في رأسها عدسة صغيرة تحيط بها إضاءة حلقية. اختر نوع التوصيل المناسب للشاشة في عيادتك.'],
+    unit: ['1 camera','كاميرا واحدة'],
+    variants: [['USB','USB'],['Wireless','لاسلكية']],
+    keywords: 'intraoral video photo imaging تصوير فيديو داخل الفم'
+  },
+  {
+    id: 'brushes', category:'materials', sheet:'chairside', photo:2,
+    name: ['Microbrushes','فُرَش دقيقة'],
+    description: ['Small applicators with a plastic stem and a fine fibre tip. Tip sizes are listed separately so you can request more than one size.', 'أعواد تطبيق بلاستيكية تنتهي برؤوس دقيقة من الألياف. يمكنك إضافة عبوة مستقلة لكل مقاس تحتاجه.'],
+    unit: ['100 brushes','١٠٠ فرشاة'],
+    variants: [['Regular','عادي'],['Fine','دقيق'],['Extra fine','فائق الدقة']],
+    keywords: 'micro brush applicators sticks ميكرو برش بروش فراشي بوند أعواد'
+  },
+  {
+    id: 'wax', category:'lab', photo:1,
+    name: ['Baseplate wax','شمع صفائح'],
+    description: ['Pink modelling wax in flat rectangular sheets. Select the wax grade and specify the sheet thickness if you need an exact match.', 'شمع تشكيل وردي على هيئة صفائح مستطيلة. اختر درجة القساوة واذكر سماكة الصفيحة إن كنت تحتاج إلى قياس محدّد.'],
+    unit: ['500 g box','علبة ٥٠٠ غ'],
+    variants: [['Soft','طري'],['Medium','متوسط'],['Hard','قاسٍ']],
+    keywords:'modeling base plate pink sheets شمع وردي مخبري تشكيل شمعات'
+  },
+  {
+    id:'motor', category:'equipment', sheet:'bench', photo:2,
+    name:['Micromotor','محرك دقيق'],
+    description:['A compact dental motor with a coupling for a handpiece. List the chair or control unit model when asking about a replacement.', 'محرك أسنان صغير مزوّد بوصلة للقبضة. إذا أردت بديلًا لمحركك الحالي فأضف طراز الكرسي أو وحدة التحكّم.'],
+    unit:['1 motor','محرك واحد'],
+    variants:[['With light','مع إضاءة'],['Without light','دون إضاءة']],
+    keywords:'micro motor low speed electric ميكروموتور ميكرو موتور بطيء كهربائي'
+  },
+  {
+    id:'masks', category:'consumables', sheet:'chairside', photo:1,
+    name:['Face masks','كمامات'],
+    description:['Pleated masks with ear loops in a dispensing box. Choose the colour and include any required manufacturer reference in your notes.', 'كمامات بطيات وحلقات للأذنين في علبة سحب. اختر اللون واكتب رقم الصنف لدى الشركة المصنّعة إن كان مطلوبًا.'],
+    unit:['50 masks','٥٠ كمامة'],
+    variants:[['Blue','أزرق'],['White','أبيض']],
+    keywords:'mask disposable face ear loops كمامة أقنعة ماسك'
+  },
+  {
+    id:'model', category:'lab', photo:2,
+    name:['Study model','مثال دراسي'],
+    description:['A solid dental arch model with a flat base for display or teaching. Choose the upper or lower arch, or add each arch as a separate item.', 'مثال سنّي بقاعدة مسطّحة للعرض أو التعليم. اختر الفك العلوي أو السفلي، ويمكنك إضافة كلّ منهما على حدة.'],
+    unit:['1 arch','فك واحد'],
+    variants:[['Upper','علوي'],['Lower','سفلي']],
+    keywords:'teeth cast demonstration plaster جبس نموذج أسنان تعليمي قالب فك'
+  },
+  {
+    id:'spatula', category:'instruments', sheet:'bench', photo:1,
+    name:['Mixing spatula','مِبسط خلط'],
+    description:['A metal spatula with a narrow handle and a flat, rounded mixing blade. Choose the width of the blade rather than the handle.', 'مِبسط معدني بمقبض رفيع ونصل مسطّح مستدير الطرف للخلط. يشير المقاس إلى عرض النصل.'],
+    unit:['1 spatula','مِبسط واحد'],
+    variants:[['Narrow','رفيع'],['Wide','عريض']],
+    keywords:'cement steel spatule سباتولا ملعقة مزج اسمنت إسمنت'
+  },
+  {
+    id:'pad', category:'materials', sheet:'chairside', photo:3,
+    name:['Mixing pad','دفتر خلط'],
+    description:['A pad of smooth, tear-off sheets bound along one edge. Select the working area of each sheet.', 'دفتر من أوراق ملساء مثبتة من طرف واحد يسهل فصلها بعد الخلط. اختر أبعاد الورقة.'],
+    unit:['50 sheets','٥٠ ورقة'],
+    variants:[['5 × 5 cm','٥ × ٥ سم'],['7 × 10 cm','٧ × ١٠ سم']],
+    keywords:'paper pad sheet ورق أوراق بلوك مزج'
+  },
+  {
+    id:'articulator', category:'lab', photo:3,
+    name:['Articulator','مُطبِق سنّي'],
+    description:['A metal hinge frame for mounting upper and lower casts. Compare the clearance inside the frame with the height of your models.', 'إطار معدني بمفصلة لتثبيت مثالي الفكّين. قارن المسافة الداخلية بين الذراعين بارتفاع المثالين لديك.'],
+    unit:['1 unit','مُطبِق واحد'],
+    variants:[['Small frame','إطار صغير'],['Large frame','إطار كبير']],
+    keywords:'hinge frame lab مطبق مفصلي إطباق مخبري'
   }
 ];
+
+if (typeof module !== 'undefined') module.exports = {categories, products};

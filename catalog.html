@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catalog | المنتجات – Al-Faisal</title>
+  <meta name="description" content="Search our bilingual dental supply catalog by product, size or category. ابحث عن المنتجات حسب الاسم أو المقاس أو الفئة.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="products.js?v=2"></script>
+  <link rel="stylesheet" href="pages.css?v=2">
+  <script defer src="app.js?v=2"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v16q0 1 1 1h14q1 0 1-1V5q0-1-1-1h-3M8 11h8m-8 5h6"/><rect x="8" y="2" width="8" height="4" rx="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h1"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 17H2V9h20v8h-4M6 14h12v8H6zM17 11.5h1"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content / <span lang="ar" dir="rtl">انتقل إلى المحتوى</span></a>
+  <header id="header">
+    <div class="mast">
+      <button class="menu" id="open-menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg><span class="ml"><span>Menu</span><span lang="ar" dir="rtl">القائمة</span></span></button>
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" width="828" height="148" alt="Al-Faisal Dental Supplies | الفيصل لتجهيزات طب الأسنان">
+        <span class="owner"><span>Dr. Mokhles Al-Faisal</span><span lang="ar" dir="rtl">الدكتور مخلص الفيصل</span></span>
+      </a>
+      <div class="tools">
+        <a id="open-search" href="catalog.html#query" class="round" aria-label="Search / بحث" title="Search / بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></a>
+        <button id="open-list" aria-haspopup="dialog" class="round" aria-label="Inquiry list / قائمة الاستفسار" title="Inquiry list / قائمة الاستفسار"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg><span id="amount">0</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="rail" role="navigation" aria-label="Sections / أقسام الموقع"><a href="catalog.html" aria-current="page"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a><a href="clinic-lists.html"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a><a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a><a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a><a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a></div>
+  <main id="main">
+<section class="wrap area" id="catalog">
+      <h1 class="heading"><span>Product catalog</span><span lang="ar" dir="rtl">دليل المنتجات</span></h1>
+      <p class="pair intro"><span>Sample products only. Please confirm availability and specifications.</span><span lang="ar" dir="rtl">هذه نماذج من منتجاتنا. يُرجى التأكّد من التوافر والمواصفات.</span></p>
+      <noscript><p class="pair"><span>Enable JavaScript to search and save your list.</span><span lang="ar" dir="rtl">فعّل جافاسكربت للبحث وحفظ قائمتك.</span></p></noscript>
+      <div class="search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input type="search" dir="auto" id="query" aria-label="Search products in English or Arabic / ابحث بالعربية أو الإنكليزية" autocomplete="off">
+        <label for="query" class="pair"><span>Search products</span><span lang="ar" dir="rtl">ابحث عن منتج</span></label>
+        <button type="button" id="reset-query" class="round" aria-label="Clear search / مسح البحث" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div id="filters" role="group" aria-label="Categories / الفئات"></div>
+      <div id="result-status" class="pair status" role="status"></div>
+      <div id="grid"><a class="item" href="product-mirror.html" data-id="mirror">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Dental mirror</span><span lang="ar" dir="rtl">مرآة فحص</span></span>
+    <span class="pair unit"><span>1 mirror</span><span lang="ar" dir="rtl">مرآة واحدة</span></span>
+  </a>
+<a class="item" href="product-light.html" data-id="light">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/equipment.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>LED curing light</span><span lang="ar" dir="rtl">جهاز تصليب ضوئي</span></span>
+    <span class="pair unit"><span>1 device</span><span lang="ar" dir="rtl">جهاز واحد</span></span>
+  </a>
+<a class="item" href="product-gloves.html" data-id="gloves">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Nitrile gloves</span><span lang="ar" dir="rtl">قفازات نتريل</span></span>
+    <span class="pair unit"><span>100 gloves</span><span lang="ar" dir="rtl">١٠٠ قفاز</span></span>
+  </a>
+<a class="item" href="product-resin.html" data-id="resin">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Composite resin</span><span lang="ar" dir="rtl">حشوة كومبوزيت</span></span>
+    <span class="pair unit"><span>4 g syringe</span><span lang="ar" dir="rtl">محقنة ٤ غ</span></span>
+  </a>
+<a class="item" href="product-silicone.html" data-id="silicone">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Impression putty</span><span lang="ar" dir="rtl">سيليكون الطبعات</span></span>
+    <span class="pair unit"><span>2 tubs</span><span lang="ar" dir="rtl">عبوتان</span></span>
+  </a>
+<a class="item" href="product-forceps.html" data-id="forceps">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>College tweezers</span><span lang="ar" dir="rtl">ملقط قطني</span></span>
+    <span class="pair unit"><span>1 pair</span><span lang="ar" dir="rtl">ملقط واحد</span></span>
+  </a>
+<a class="item" href="product-turbine.html" data-id="turbine">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/equipment.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Air turbine</span><span lang="ar" dir="rtl">قبضة توربين</span></span>
+    <span class="pair unit"><span>1 handpiece</span><span lang="ar" dir="rtl">قبضة واحدة</span></span>
+  </a>
+<a class="item" href="product-cotton.html" data-id="cotton">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Cotton rolls</span><span lang="ar" dir="rtl">لفافات قطنية</span></span>
+    <span class="pair unit"><span>100 rolls</span><span lang="ar" dir="rtl">١٠٠ لفافة</span></span>
+  </a>
+<a class="item" href="product-scanner.html" data-id="scanner">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/equipment.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Intraoral scanner</span><span lang="ar" dir="rtl">ماسح فموي</span></span>
+    <span class="pair unit"><span>1 scanner</span><span lang="ar" dir="rtl">ماسح واحد</span></span>
+  </a>
+<a class="item" href="product-shade.html" data-id="shade">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Shade guide</span><span lang="ar" dir="rtl">دليل ألوان الأسنان</span></span>
+    <span class="pair unit"><span>1 guide</span><span lang="ar" dir="rtl">دليل واحد</span></span>
+  </a>
+<a class="item" href="product-bibs.html" data-id="bibs">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Patient bibs</span><span lang="ar" dir="rtl">مراييل للمرضى</span></span>
+    <span class="pair unit"><span>125 bibs</span><span lang="ar" dir="rtl">١٢٥ مريلة</span></span>
+  </a>
+<a class="item" href="product-explorer.html" data-id="explorer">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Dental explorer</span><span lang="ar" dir="rtl">مسبار فحص</span></span>
+    <span class="pair unit"><span>1 explorer</span><span lang="ar" dir="rtl">مسبار واحد</span></span>
+  </a>
+<a class="item" href="product-pouches.html" data-id="pouches">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/consumables.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Sterilization pouches</span><span lang="ar" dir="rtl">أكياس تعقيم</span></span>
+    <span class="pair unit"><span>200 pouches</span><span lang="ar" dir="rtl">٢٠٠ كيس</span></span>
+  </a>
+<a class="item" href="product-trays.html" data-id="trays">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/materials.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Impression trays</span><span lang="ar" dir="rtl">طوابع طبعات</span></span>
+    <span class="pair unit"><span>2 trays</span><span lang="ar" dir="rtl">طابعان</span></span>
+  </a>
+<a class="item" href="product-probe.html" data-id="probe">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/instruments.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Periodontal probe</span><span lang="ar" dir="rtl">مسبار لثوي</span></span>
+    <span class="pair unit"><span>1 probe</span><span lang="ar" dir="rtl">مسبار واحد</span></span>
+  </a>
+<a class="item" href="product-cleaner.html" data-id="cleaner">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/equipment.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Ultrasonic cleaner</span><span lang="ar" dir="rtl">حوض تنظيف</span></span>
+    <span class="pair unit"><span>1 unit</span><span lang="ar" dir="rtl">جهاز واحد</span></span>
+  </a>
+<a class="item" href="product-bowl.html" data-id="bowl">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Mixing bowl</span><span lang="ar" dir="rtl">وعاء خلط</span></span>
+    <span class="pair unit"><span>1 bowl</span><span lang="ar" dir="rtl">وعاء واحد</span></span>
+  </a>
+<a class="item" href="product-suction.html" data-id="suction">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Saliva ejectors</span><span lang="ar" dir="rtl">شافطات لعاب</span></span>
+    <span class="pair unit"><span>100 tubes</span><span lang="ar" dir="rtl">١٠٠ أنبوب</span></span>
+  </a>
+<a class="item" href="product-scissors.html" data-id="scissors">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:0% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Fine scissors</span><span lang="ar" dir="rtl">مقص دقيق</span></span>
+    <span class="pair unit"><span>1 pair</span><span lang="ar" dir="rtl">مقص واحد</span></span>
+  </a>
+<a class="item" href="product-camera.html" data-id="camera">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Oral camera</span><span lang="ar" dir="rtl">كاميرا فموية</span></span>
+    <span class="pair unit"><span>1 camera</span><span lang="ar" dir="rtl">كاميرا واحدة</span></span>
+  </a>
+<a class="item" href="product-brushes.html" data-id="brushes">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Microbrushes</span><span lang="ar" dir="rtl">فُرَش دقيقة</span></span>
+    <span class="pair unit"><span>100 brushes</span><span lang="ar" dir="rtl">١٠٠ فرشاة</span></span>
+  </a>
+<a class="item" href="product-wax.html" data-id="wax">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Baseplate wax</span><span lang="ar" dir="rtl">شمع صفائح</span></span>
+    <span class="pair unit"><span>500 g box</span><span lang="ar" dir="rtl">علبة ٥٠٠ غ</span></span>
+  </a>
+<a class="item" href="product-motor.html" data-id="motor">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Micromotor</span><span lang="ar" dir="rtl">محرك دقيق</span></span>
+    <span class="pair unit"><span>1 motor</span><span lang="ar" dir="rtl">محرك واحد</span></span>
+  </a>
+<a class="item" href="product-masks.html" data-id="masks">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Face masks</span><span lang="ar" dir="rtl">كمامات</span></span>
+    <span class="pair unit"><span>50 masks</span><span lang="ar" dir="rtl">٥٠ كمامة</span></span>
+  </a>
+<a class="item" href="product-model.html" data-id="model">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:0% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Study model</span><span lang="ar" dir="rtl">مثال دراسي</span></span>
+    <span class="pair unit"><span>1 arch</span><span lang="ar" dir="rtl">فك واحد</span></span>
+  </a>
+<a class="item" href="product-spatula.html" data-id="spatula">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/bench.webp);background-position:100% 0%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Mixing spatula</span><span lang="ar" dir="rtl">مِبسط خلط</span></span>
+    <span class="pair unit"><span>1 spatula</span><span lang="ar" dir="rtl">مِبسط واحد</span></span>
+  </a>
+<a class="item" href="product-pad.html" data-id="pad">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/chairside.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Mixing pad</span><span lang="ar" dir="rtl">دفتر خلط</span></span>
+    <span class="pair unit"><span>50 sheets</span><span lang="ar" dir="rtl">٥٠ ورقة</span></span>
+  </a>
+<a class="item" href="product-articulator.html" data-id="articulator">
+    <span class="photo"><span aria-hidden="true" class="shot" style="background-image:url(images/lab.webp);background-position:100% 100%"></span><span class="round"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></span>
+    <span class="pair item-name"><span>Articulator</span><span lang="ar" dir="rtl">مُطبِق سنّي</span></span>
+    <span class="pair unit"><span>1 unit</span><span lang="ar" dir="rtl">مُطبِق واحد</span></span>
+  </a></div>
+      <div id="no-results" hidden>
+        <h3 class="duo"><span>No matching products</span><span lang="ar" dir="rtl">لا توجد منتجات مطابقة</span></h3>
+        <button class="button outline" id="clear"><span>Clear filters</span><span lang="ar" dir="rtl">عرض الكل</span></button>
+      </div>
+
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-links"><a href="index.html"><span>Home</span><span lang="ar" dir="rtl">الرئيسية</span></a><a href="catalog.html" aria-current="page"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a><a href="clinic-lists.html"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a><a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a><a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a><a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a></div>
+    <div class="heritage">
+      <p>Homs, Syria<br><strong>Since 1990</strong></p>
+      <a class="round" href="#top" aria-label="Back to top / العودة للأعلى"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <p lang="ar" dir="rtl">حمص، سوريا<br><strong>منذ عام ١٩٩٠</strong></p>
+    </div>
+    <p class="pair copyright"><span>© Al-Faisal Dental Supplies</span><span lang="ar" dir="rtl">الفيصل لتجهيزات طب الأسنان</span></p>
+  </footer>
+
+  <dialog id="nav" aria-labelledby="nav-title">
+    <div class="bar"><h2 class="duo" id="nav-title"><span>Menu</span><span lang="ar" dir="rtl">القائمة</span></h2><button class="round" data-close aria-label="Close / إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <nav>
+      <a href="index.html"><span>Home</span><span lang="ar" dir="rtl">الرئيسية</span></a>
+      <a href="catalog.html" aria-current="page"><span>Catalog</span><span lang="ar" dir="rtl">المنتجات</span></a>
+      <a href="clinic-lists.html"><span>Clinic lists</span><span lang="ar" dir="rtl">قوائم العيادة</span></a>
+      <a href="guides.html"><span>Guides</span><span lang="ar" dir="rtl">أدلّة الشراء</span></a>
+      <a href="about.html"><span>About us</span><span lang="ar" dir="rtl">عن الفيصل</span></a>
+      <a href="faq.html"><span>FAQ</span><span lang="ar" dir="rtl">أسئلة شائعة</span></a>
+      <button data-list><span>Inquiry list</span><span lang="ar" dir="rtl">قائمة الاستفسار</span></button>
+    </nav>
+  </dialog>
+  <dialog id="basket" aria-labelledby="list-title">
+    <div class="bar"><h2 class="duo" id="list-title"><span>Inquiry list</span><span lang="ar" dir="rtl">قائمة الاستفسار</span></h2><button class="round" data-close aria-label="Close / إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div id="lines"></div>
+    <div id="export">
+      <label class="pair" for="notes"><span>Notes</span><span lang="ar" dir="rtl">ملاحظات</span></label>
+      <textarea id="notes" rows="3" maxlength="1200" dir="auto" placeholder="Size, shade, model…   /   المقاس، اللون، الطراز…"></textarea>
+      <p class="pair note"><span>Save a copy to share. Your list has not been sent.</span><span lang="ar" dir="rtl">احفظ نسخة لمشاركتها. لم تُرسل القائمة بعد.</span></p>
+      <div class="actions">
+        <button class="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg> <span>Copy</span><span lang="ar" dir="rtl">نسخ</span></button>
+        <button class="button outline" id="download"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg> <span>Save</span><span lang="ar" dir="rtl">تنزيل</span></button>
+        <button class="button outline" id="print"><svg class="ico" aria-hidden="true"><use href="#i-print"></use></svg> <span>Print</span><span lang="ar" dir="rtl">طباعة</span></button>
+      </div>
+      <textarea hidden id="manual" readonly rows="6" aria-label="Copy manually / انسخ يدويًا"></textarea>
+      <p role="status" id="feedback"></p>
+    </div>
+    <a class="button outline" data-browse href="catalog.html"><span>Browse catalog</span><span lang="ar" dir="rtl">تصفّح المنتجات</span></a>
+  </dialog>
+  <div id="printout"></div>
+</body>
+</html>
